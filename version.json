@@ -1,6 +1,6 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1.0",
+  "versionCode": 3,
+  "versionName": "1.2.0",
   "apkUrl": "https://raw.githubusercontent.com/Mainca123/HRM-app/main/HRM_App_v1.0.apk",
-  "releaseNotes": "• Cập nhật máy chủ mới hrm-cmpv.onrender.com\n• Hoàn thiện giao diện mobile, khắc phục lỗi thanh trạng thái Dark Mode\n• Bổ sung tự động kiểm tra và cập nhật phiên bản mới từ GitHub"
+  "releaseNotes": "• Làm mới hoàn toàn giao diện chọn ngày (Material 3 bo tròn hiện đại)\n• Nâng cấp hộp thoại chọn Tháng/Năm dạng lưới 12 tháng bo góc + nút chọn nhanh 'Tháng này'"
 }

@@ -8,6 +8,7 @@ import com.example.baseproject.data.repository.LeaveRepository
 import com.example.baseproject.data.repository.AuthRepository
 import com.example.baseproject.databinding.ActivityTimesheetBinding
 import com.example.baseproject.core.common.Resource
+import com.example.baseproject.core.helper.ModernDatePickerHelper
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import java.util.Calendar
@@ -67,6 +68,19 @@ class TimesheetActivity : BaseActivity<ActivityTimesheetBinding>() {
             }
             viewBinding.tvCurrentMonthLabel.text = "Tháng $selectedMonth/$selectedYear"
             loadData()
+        }
+
+        viewBinding.tvCurrentMonthLabel.setOnClickListener {
+            ModernDatePickerHelper.showMonthYearPicker(
+                context = this,
+                initialMonth = selectedMonth,
+                initialYear = selectedYear
+            ) { month, year ->
+                selectedMonth = month
+                selectedYear = year
+                viewBinding.tvCurrentMonthLabel.text = "Tháng $selectedMonth/$selectedYear"
+                loadData()
+            }
         }
     }
 

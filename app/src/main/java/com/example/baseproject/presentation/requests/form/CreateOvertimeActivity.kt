@@ -19,6 +19,7 @@ import com.example.baseproject.data.repository.OvertimeRepository
 import com.example.baseproject.databinding.ActivityCreateOvertimeBinding
 import com.example.baseproject.presentation.requests.adapter.OvertimeAdapter
 import com.example.baseproject.core.helper.DialogTone
+import com.example.baseproject.core.helper.ModernDatePickerHelper
 import com.example.baseproject.core.helper.ModernDialogHelper
 import com.example.baseproject.core.common.Resource
 import dagger.hilt.android.AndroidEntryPoint
@@ -103,14 +104,15 @@ class CreateOvertimeActivity : BaseActivity<ActivityCreateOvertimeBinding>() {
 
         // Chọn ngày làm thêm
         viewBinding.layoutWorkDate.setOnClickListener {
-            val y = calendar.get(Calendar.YEAR)
-            val m = calendar.get(Calendar.MONTH)
-            val d = calendar.get(Calendar.DAY_OF_MONTH)
-
-            DatePickerDialog(this, { _, year, month, day ->
+            ModernDatePickerHelper.showDatePicker(
+                fragmentManager = supportFragmentManager,
+                title = "Chọn ngày làm thêm (OT)",
+                initialCalendar = calendar,
+                tag = "OT_WORK_DATE"
+            ) { year, month, day ->
                 calendar.set(year, month, day)
                 viewBinding.tvWorkDate.text = dateFormatDisplay.format(calendar.time)
-            }, y, m, d).show()
+            }
         }
 
         // Chọn Ca làm thêm (Dropdown selector có mũi tên xoay sổ lên / sổ xuống)

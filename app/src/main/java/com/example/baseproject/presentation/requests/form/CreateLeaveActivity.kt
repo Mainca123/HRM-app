@@ -17,6 +17,7 @@ import com.example.baseproject.data.repository.AuthRepository
 import com.example.baseproject.data.repository.LeaveRepository
 import com.example.baseproject.databinding.ActivityCreateLeaveBinding
 import com.example.baseproject.core.helper.DialogTone
+import com.example.baseproject.core.helper.ModernDatePickerHelper
 import com.example.baseproject.core.helper.ModernDialogHelper
 import com.example.baseproject.core.common.Resource
 import com.google.android.material.button.MaterialButton
@@ -282,11 +283,13 @@ class CreateLeaveActivity : BaseActivity<ActivityCreateLeaveBinding>() {
     }
 
     private fun showDatePicker(targetCalendar: Calendar, onDateSelected: () -> Unit) {
-        val y = targetCalendar.get(Calendar.YEAR)
-        val m = targetCalendar.get(Calendar.MONTH)
-        val d = targetCalendar.get(Calendar.DAY_OF_MONTH)
-
-        DatePickerDialog(this, { _, year, month, day ->
+        val title = if (targetCalendar === fromCalendar) "Chọn ngày bắt đầu nghỉ" else "Chọn ngày kết thúc nghỉ"
+        ModernDatePickerHelper.showDatePicker(
+            fragmentManager = supportFragmentManager,
+            title = title,
+            initialCalendar = targetCalendar,
+            tag = if (targetCalendar === fromCalendar) "LEAVE_FROM_DATE" else "LEAVE_TO_DATE"
+        ) { year, month, day ->
             targetCalendar.set(Calendar.YEAR, year)
             targetCalendar.set(Calendar.MONTH, month)
             targetCalendar.set(Calendar.DAY_OF_MONTH, day)
@@ -295,7 +298,7 @@ class CreateLeaveActivity : BaseActivity<ActivityCreateLeaveBinding>() {
             targetCalendar.set(Calendar.SECOND, 0)
             targetCalendar.set(Calendar.MILLISECOND, 0)
             onDateSelected()
-        }, y, m, d).show()
+        }
     }
 
     private fun loadData() {

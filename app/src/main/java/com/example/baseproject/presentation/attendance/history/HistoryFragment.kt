@@ -12,6 +12,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.baseproject.R
 import com.example.baseproject.core.base.BaseFragment
+import com.example.baseproject.core.helper.ModernDatePickerHelper
 import com.example.baseproject.data.remote.dto.attendance.TimeInTimeOutDto
 import com.example.baseproject.databinding.FragmentHistoryBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -86,37 +87,13 @@ class HistoryFragment : BaseFragment<FragmentHistoryBinding>() {
     }
 
     private fun showMonthYearPickerDialog() {
-        val context = requireContext()
-        val layout = android.widget.LinearLayout(context).apply {
-            orientation = android.widget.LinearLayout.HORIZONTAL
-            gravity = android.view.Gravity.CENTER
-            setPadding(48, 24, 48, 16)
+        ModernDatePickerHelper.showMonthYearPicker(
+            context = requireContext(),
+            initialMonth = selectedMonth,
+            initialYear = selectedYear
+        ) { month, year ->
+            viewModel.loadData(month, year)
         }
-
-        val monthPicker = android.widget.NumberPicker(context).apply {
-            minValue = 1
-            maxValue = 12
-            value = selectedMonth
-            displayedValues = (1..12).map { "Tháng $it" }.toTypedArray()
-        }
-
-        val yearPicker = android.widget.NumberPicker(context).apply {
-            minValue = 2020
-            maxValue = 2035
-            value = selectedYear
-        }
-
-        layout.addView(monthPicker, android.widget.LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        layout.addView(yearPicker, android.widget.LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-
-        com.google.android.material.dialog.MaterialAlertDialogBuilder(context)
-            .setTitle("Chọn tháng / năm")
-            .setView(layout)
-            .setPositiveButton("Xác nhận") { _, _ ->
-                viewModel.loadData(monthPicker.value, yearPicker.value)
-            }
-            .setNegativeButton("Hủy", null)
-            .show()
     }
 
     private fun updateFilter(filterIndex: Int) {
