@@ -139,4 +139,6 @@
     <string name="explain_reason_label">Detailed reason *</string>
     <string name="explain_reason_hint">Enter your explanation for manager approval...</string>
     <string name="explain_submit_btn">SUBMIT EXPLANATION</string>
+    <string name="profile_check_update">Check for updates</string>
+    <string name="update_badge_new">Update available</string>
 </resources>

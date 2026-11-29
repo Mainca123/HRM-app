@@ -150,4 +150,6 @@
     <string name="explain_reason_label">Lý do chi tiết *</string>
     <string name="explain_reason_hint">Nhập lý do chi tiết giải trình cho cấp quản lý duyệt...</string>
     <string name="explain_submit_btn">GỬI GIẢI TRÌNH</string>
+    <string name="profile_check_update">Kiểm tra cập nhật</string>
+    <string name="update_badge_new">Có bản mới</string>
 </resources>

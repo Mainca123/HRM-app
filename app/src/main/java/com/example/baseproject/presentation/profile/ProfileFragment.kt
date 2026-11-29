@@ -10,8 +10,10 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.example.baseproject.BuildConfig
 import com.example.baseproject.R
 import com.example.baseproject.core.base.BaseFragment
+import com.example.baseproject.core.helper.AppUpdateManager
 import com.example.baseproject.data.remote.dto.auth.UserProfile
 import com.example.baseproject.data.remote.dto.employee.EmployeeDetailDto
 import com.example.baseproject.databinding.FragmentProfileBinding
@@ -37,7 +39,14 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>() {
         super.initViews()
         val currentLang = SpManager(requireContext()).getLanguage() ?: "vi"
         viewBinding.tvLanguage.text = if (currentLang == "en") "English" else "Tiếng Việt"
+        viewBinding.tvAppVersion.text = "v${BuildConfig.VERSION_NAME}"
+        refreshUpdateBadge()
         initListeners()
+    }
+
+    private fun refreshUpdateBadge() {
+        viewBinding.tvUpdateBadge.visibility =
+            if (AppUpdateManager.hasCachedUpdate()) android.view.View.VISIBLE else android.view.View.GONE
     }
 
     private fun initListeners() {
@@ -56,6 +65,39 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>() {
 
         viewBinding.layoutChangePassword.setOnClickListener {
             showChangePasswordDialog()
+        }
+
+        viewBinding.layoutCheckUpdate.setOnClickListener {
+            val act = activity ?: return@setOnClickListener
+            Toast.makeText(act, "Đang kiểm tra bản cập nhật mới trên Git...", Toast.LENGTH_SHORT).show()
+            viewLifecycleOwner.lifecycleScope.launch {
+                val remote = AppUpdateManager.fetchLatestVersion()
+                if (!isAdded) return@launch
+                refreshUpdateBadge()
+                when {
+                    remote == null -> {
+                        Toast.makeText(
+                            act,
+                            "Không thể kiểm tra cập nhật. Vui lòng thử lại sau.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                    remote.versionCode > BuildConfig.VERSION_CODE -> {
+                        AppUpdateManager.showUpdateDialog(act, remote) { info ->
+                            viewLifecycleOwner.lifecycleScope.launch {
+                                AppUpdateManager.downloadAndInstall(act, info)
+                            }
+                        }
+                    }
+                    else -> {
+                        Toast.makeText(
+                            act,
+                            "Bạn đang dùng phiên bản mới nhất (v${BuildConfig.VERSION_NAME})!",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            }
         }
 
         viewBinding.layoutLanguage.setOnClickListener {
@@ -282,6 +324,7 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>() {
 
     override fun onResume() {
         super.onResume()
+        refreshUpdateBadge()
         viewModel.loadUserProfile()
     }
 }

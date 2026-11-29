@@ -1,17 +1,21 @@
 package com.example.baseproject.presentation.main
 
+import com.example.baseproject.BuildConfig
 import com.example.baseproject.R
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.example.baseproject.core.base.BaseActivity
+import com.example.baseproject.core.helper.AppUpdateManager
 import com.example.baseproject.databinding.ActivityMainBinding
 import com.example.baseproject.presentation.attendance.history.HistoryFragment
 import com.example.baseproject.presentation.home.HomeFragment
 import com.example.baseproject.presentation.profile.ProfileFragment
 import com.example.baseproject.presentation.requests.RequestsFragment
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 
 /**
  * Main Screen hosting the primary HRM navigation tabs.
@@ -54,6 +58,21 @@ class MainActivity : BaseActivity<ActivityMainBinding>() {
         val targetTab = intent.getIntExtra("selected_tab", -1)
         if (targetTab != -1) {
             viewBinding.bottomNavigation.selectedItemId = targetTab
+        }
+
+        checkGitHubUpdateAutomatically()
+    }
+
+    private fun checkGitHubUpdateAutomatically() {
+        lifecycleScope.launch {
+            val remote = AppUpdateManager.fetchLatestVersion() ?: return@launch
+            if (remote.versionCode > BuildConfig.VERSION_CODE) {
+                AppUpdateManager.showUpdateDialog(this@MainActivity, remote) { info ->
+                    lifecycleScope.launch {
+                        AppUpdateManager.downloadAndInstall(this@MainActivity, info)
+                    }
+                }
+            }
         }
     }
 

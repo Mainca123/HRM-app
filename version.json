@@ -1,0 +1,6 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1.0",
+  "apkUrl": "https://raw.githubusercontent.com/Mainca123/HRM-app/main/HRM_App_v1.0.apk",
+  "releaseNotes": "• Cập nhật máy chủ mới hrm-cmpv.onrender.com\n• Hoàn thiện giao diện mobile, khắc phục lỗi thanh trạng thái Dark Mode\n• Bổ sung tự động kiểm tra và cập nhật phiên bản mới từ GitHub"
+}
