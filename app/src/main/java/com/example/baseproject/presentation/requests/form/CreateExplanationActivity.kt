@@ -93,7 +93,12 @@ class CreateExplanationActivity : BaseActivity<ActivityCreateExplanationBinding>
         val isEarly = (checkedId == R.id.rbEarly)
         val isForgot = (checkedId == R.id.rbForgot)
         val finalReason = if (isForgot) "[Quên quẹt thẻ] $reason" else reason
-        val minutes = if (isForgot) 0 else 30
+        val parsedMinutes = viewBinding.etMinutes.text.toString().trim().toIntOrNull()
+        if (parsedMinutes == null || parsedMinutes < 1 || parsedMinutes > 480) {
+            showToast("Số phút giải trình phải từ 1 đến 480 phút")
+            return
+        }
+        val minutes = parsedMinutes
 
         viewBinding.btnSubmit.isEnabled = false
         viewBinding.btnSubmit.text = "ĐANG GỬI..."

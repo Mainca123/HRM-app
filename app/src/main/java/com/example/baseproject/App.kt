@@ -3,6 +3,7 @@ package com.example.baseproject
 import android.annotation.SuppressLint
 import android.app.Application
 import android.content.Context
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.preference.PreferenceManager
 import com.example.baseproject.core.common.Constant
 import com.example.baseproject.core.helper.LocaleHelper
@@ -24,6 +25,7 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         context = applicationContext
         val savedLang = PreferenceManager.getDefaultSharedPreferences(this)
             .getString(Constant.KEY_SP_CURRENT_LANGUAGE, "vi") ?: "vi"

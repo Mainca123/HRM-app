@@ -12,23 +12,27 @@
         android:elevation="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp">
+        android:paddingHorizontal="8dp">
 
         <ImageView
             android:id="@+id/btnBack"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:contentDescription="Back"
             android:focusable="true"
+            android:padding="10dp"
             android:src="@drawable/ic_back" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:text="Giải trình đi muộn / về sớm"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/explain_title"
             android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -49,7 +53,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Ngày quẹt thẻ cần giải trình *"
+                android:text="@string/explain_date_label"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -70,7 +74,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Phân loại sự vụ *"
+                android:text="@string/explain_type_label"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -80,32 +84,33 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:orientation="horizontal">
+                android:orientation="vertical">
 
                 <RadioButton
                     android:id="@+id/rbLate"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:checked="true"
-                    android:text="Đi muộn"
+                    android:minHeight="44dp"
+                    android:text="@string/explain_type_late"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp" />
 
                 <RadioButton
                     android:id="@+id/rbEarly"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:text="Về sớm"
+                    android:minHeight="44dp"
+                    android:text="@string/explain_type_early"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp" />
 
                 <RadioButton
                     android:id="@+id/rbForgot"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:text="Quên quẹt thẻ"
+                    android:minHeight="44dp"
+                    android:text="@string/explain_type_forgot"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp" />
             </RadioGroup>
@@ -113,8 +118,32 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/explain_minutes_label"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etMinutes"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_input_field"
+                android:hint="@string/explain_minutes_hint"
+                android:inputType="number"
+                android:maxLength="3"
+                android:paddingHorizontal="14dp"
+                android:text="30"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_hint"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Lý do chi tiết *"
+                android:text="@string/explain_reason_label"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -126,19 +155,20 @@
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_input_field"
                 android:gravity="top|start"
-                android:hint="Nhập lý do chi tiết giải trình cho cấp quản lý duyệt..."
+                android:hint="@string/explain_reason_hint"
                 android:inputType="textMultiLine"
                 android:padding="14dp"
                 android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_hint"
                 android:textSize="14sp" />
 
             <Button
                 android:id="@+id/btnSubmit"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:layout_marginTop="28dp"
+                android:layout_marginTop="24dp"
                 android:backgroundTint="@color/primary_blue"
-                android:text="GỬI GIẢI TRÌNH"
+                android:text="@string/explain_submit_btn"
                 android:textColor="@color/white"
                 android:textSize="15sp"
                 android:textStyle="bold" />

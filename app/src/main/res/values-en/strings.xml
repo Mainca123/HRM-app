@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">BaseProject</string>
+    <string name="app_name">HRM Attendance</string>
 
     <string name="english">English</string>
     <string name="language">Language</string>
@@ -121,4 +121,22 @@
     <string name="confirm_check_in_message">Are you sure you want to check in at %1$s?</string>
     <string name="confirm_check_out_title">Confirm Check-out</string>
     <string name="confirm_check_out_message">Are you sure you want to check out at %1$s?</string>
+
+    <!-- Added i18n strings -->
+    <string name="login_username_hint">NV00125 or username</string>
+    <string name="login_or_divider">──────────   or   ──────────</string>
+    <string name="login_biometric_btn">Sign in with biometrics</string>
+    <string name="app_version_label">Version 1.0.0</string>
+    <string name="requests_annual_leave_title">Remaining Annual Leave</string>
+    <string name="explain_title">Late / Early Explanation</string>
+    <string name="explain_date_label">Attendance date *</string>
+    <string name="explain_type_label">Category *</string>
+    <string name="explain_type_late">Late arrival</string>
+    <string name="explain_type_early">Early leave</string>
+    <string name="explain_type_forgot">Forgot check-in/out</string>
+    <string name="explain_minutes_label">Duration in minutes (1 - 480) *</string>
+    <string name="explain_minutes_hint">e.g. 15, 30...</string>
+    <string name="explain_reason_label">Detailed reason *</string>
+    <string name="explain_reason_hint">Enter your explanation for manager approval...</string>
+    <string name="explain_submit_btn">SUBMIT EXPLANATION</string>
 </resources>

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">BaseProject</string>
+    <string name="app_name">HRM Attendance</string>
 
     <string name="english">English</string>
     <string name="hindi">Hindi</string>
@@ -132,4 +132,22 @@
     <string name="confirm_check_in_message">Bạn có chắc chắn muốn chấm công Vào ca lúc %1$s không?</string>
     <string name="confirm_check_out_title">Xác nhận Tan ca (Check-out)</string>
     <string name="confirm_check_out_message">Bạn có chắc chắn muốn chấm công Tan ca lúc %1$s không?</string>
+
+    <!-- Added i18n strings -->
+    <string name="login_username_hint">NV00125 hoặc tên tài khoản</string>
+    <string name="login_or_divider">──────────   hoặc   ──────────</string>
+    <string name="login_biometric_btn">Đăng nhập bằng sinh trắc học</string>
+    <string name="app_version_label">Phiên bản 1.0.0</string>
+    <string name="requests_annual_leave_title">Phép năm còn lại</string>
+    <string name="explain_title">Giải trình đi muộn / về sớm</string>
+    <string name="explain_date_label">Ngày quẹt thẻ cần giải trình *</string>
+    <string name="explain_type_label">Phân loại sự vụ *</string>
+    <string name="explain_type_late">Đi muộn</string>
+    <string name="explain_type_early">Về sớm</string>
+    <string name="explain_type_forgot">Quên quẹt thẻ</string>
+    <string name="explain_minutes_label">Số phút phát sinh (1 - 480 phút) *</string>
+    <string name="explain_minutes_hint">VD: 15, 30...</string>
+    <string name="explain_reason_label">Lý do chi tiết *</string>
+    <string name="explain_reason_hint">Nhập lý do chi tiết giải trình cho cấp quản lý duyệt...</string>
+    <string name="explain_submit_btn">GỬI GIẢI TRÌNH</string>
 </resources>

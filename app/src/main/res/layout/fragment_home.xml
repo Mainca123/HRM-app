@@ -63,9 +63,10 @@
                         android:layout_marginTop="2dp"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="NV001 · Phòng Kỹ thuật"
+                        android:text=""
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:textSize="12sp"
+                        tools:text="NV001 · Phòng Kỹ thuật" />
                 </LinearLayout>
 
                 <!-- Notification Bell -->
@@ -280,7 +281,9 @@
                 <!-- Row 1: Ngày công & Giờ tăng ca -->
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="66dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="68dp"
+                    android:baselineAligned="false"
                     android:orientation="horizontal">
 
                     <!-- Ngày công -->
@@ -395,7 +398,9 @@
                 <!-- Row 2: Phép còn lại & Đi muộn -->
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="66dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="68dp"
+                    android:baselineAligned="false"
                     android:layout_marginTop="10dp"
                     android:orientation="horizontal">
 
