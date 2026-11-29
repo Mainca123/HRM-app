@@ -2,6 +2,7 @@ package com.example.baseproject.presentation.attendance.history
 
 import android.content.res.ColorStateList
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.baseproject.data.remote.dto.attendance.TimeInTimeOutDto
@@ -43,6 +44,13 @@ class AttendanceHistoryAdapter(
         } catch (_: Exception) {
             "--:--"
         }
+    }
+
+    private fun formatDuration(minutes: Int): String {
+        if (minutes < 60) return "${minutes}p"
+        val h = minutes / 60
+        val m = minutes % 60
+        return if (m == 0) "${h}g" else "${h}g ${m}p"
     }
 
     override fun getItemCount(): Int = items.size
@@ -89,13 +97,31 @@ class AttendanceHistoryAdapter(
             val todayStr = inputDateFormat.format(java.util.Date())
             val isToday = item.workingDay.take(10) == todayStr
 
+            // Always show both late check-in and early check-out details when present
+            val detailParts = mutableListOf<String>()
+            if (late > 0) detailParts.add("Vào muộn ${formatDuration(late)}")
+            if (early > 0) detailParts.add("Ra sớm ${formatDuration(early)}")
+            if (detailParts.isNotEmpty()) {
+                binding.tvLateEarlyDetail.visibility = View.VISIBLE
+                binding.tvLateEarlyDetail.text = detailParts.joinToString(" · ")
+                binding.tvLateEarlyDetail.setTextColor(
+                    if (late > 0 && early > 0) 0xFFDC2626.toInt() else 0xFFD97706.toInt()
+                )
+            } else {
+                binding.tvLateEarlyDetail.visibility = View.GONE
+            }
+
             when {
                 !item.timeIn.isNullOrBlank() && item.timeOut.isNullOrBlank() -> {
                     if (isToday) {
                         // Đang làm
-                        binding.tvStatusBadge.text = "Đang làm"
-                        binding.tvStatusBadge.backgroundTintList = ColorStateList.valueOf(0xFFEFF6FF.toInt())
-                        binding.tvStatusBadge.setTextColor(0xFF2563EB.toInt())
+                        binding.tvStatusBadge.text = if (late > 0) "Muộn ${formatDuration(late)}" else "Đang làm"
+                        binding.tvStatusBadge.backgroundTintList = ColorStateList.valueOf(
+                            if (late > 0) 0xFFFEF3C7.toInt() else 0xFFEFF6FF.toInt()
+                        )
+                        binding.tvStatusBadge.setTextColor(
+                            if (late > 0) 0xFFD97706.toInt() else 0xFF2563EB.toInt()
+                        )
                         binding.tvWorkingHours.text = "Hôm nay"
                     } else {
                         // Quên tan ca từ ngày trước
@@ -113,14 +139,20 @@ class AttendanceHistoryAdapter(
                     binding.tvWorkingHours.text = "0h"
                     binding.tvShiftName.text = "Không có dữ liệu quẹt thẻ"
                 }
+                late > 0 && early > 0 -> {
+                    binding.tvStatusBadge.text = "Muộn & Sớm"
+                    binding.tvStatusBadge.backgroundTintList = ColorStateList.valueOf(0xFFFEE2E2.toInt())
+                    binding.tvStatusBadge.setTextColor(0xFFDC2626.toInt())
+                    binding.tvWorkingHours.text = String.format(Locale.US, "%.1fh", hours)
+                }
                 late > 0 -> {
-                    binding.tvStatusBadge.text = "Muộn ${late}p"
+                    binding.tvStatusBadge.text = "Muộn ${formatDuration(late)}"
                     binding.tvStatusBadge.backgroundTintList = ColorStateList.valueOf(0xFFFEF3C7.toInt())
                     binding.tvStatusBadge.setTextColor(0xFFD97706.toInt())
                     binding.tvWorkingHours.text = String.format(Locale.US, "%.1fh", hours)
                 }
                 early > 0 -> {
-                    binding.tvStatusBadge.text = "Sớm ${early}p"
+                    binding.tvStatusBadge.text = "Sớm ${formatDuration(early)}"
                     binding.tvStatusBadge.backgroundTintList = ColorStateList.valueOf(0xFFFEF3C7.toInt())
                     binding.tvStatusBadge.setTextColor(0xFFD97706.toInt())
                     binding.tvWorkingHours.text = String.format(Locale.US, "%.1fh", hours)

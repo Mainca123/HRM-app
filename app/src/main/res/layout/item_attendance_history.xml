@@ -69,6 +69,18 @@
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
                 tools:text="Ca HC" />
+
+            <TextView
+                android:id="@+id/tvLateEarlyDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="#D97706"
+                android:textSize="11.5sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:text="Vào muộn 15p · Ra sớm 30p"
+                tools:visibility="visible" />
         </LinearLayout>
 
         <!-- Col 3: Badge trạng thái & Số giờ công (Đúng giờ, 8.0h) -->
