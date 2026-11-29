@@ -1,6 +1,6 @@
 {
-  "versionCode": 4,
-  "versionName": "1.2.1",
+  "versionCode": 5,
+  "versionName": "1.2.2",
   "apkUrl": "https://raw.githubusercontent.com/Mainca123/HRM-app/main/HRM_App_v1.0.apk",
-  "releaseNotes": "• Sửa màn hình Lịch sử công: hiển thị đầy đủ cả thời gian vào muộn và ra sớm trên cùng một ngày\n• Tự động định dạng giờ/phút dễ đọc (VD: Vào muộn 15p · Ra sớm 1g 20p)"
+  "releaseNotes": "• Chuyển máy chủ API sang Azure (hoạt động 24/7, phản hồi nhanh, không bị ngủ đông)"
 }
