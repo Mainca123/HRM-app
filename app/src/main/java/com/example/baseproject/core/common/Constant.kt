@@ -4,7 +4,7 @@ package com.example.baseproject.core.common
  * App Constants for HRM Application.
  */
 object Constant {
-    const val BASE_URL = "https://hrm-tmyj.onrender.com/"
+    const val BASE_URL = "https://hrm-cmpv.onrender.com/"
 
     const val KEY_SP_CURRENT_LANGUAGE = "key_sp_current_language"
     const val KEY_SP_LANGUAGE_CHOSEN = "key_sp_language_chosen"
